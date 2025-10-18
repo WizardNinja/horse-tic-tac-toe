@@ -2,12 +2,17 @@
 button.game-cell(
   :class="{ occupied: isOccupied }"
   :aria-label="ariaLabel"
+  role="gridcell"
   @click="handleClick"
+  @keydown.enter.prevent="handleClick"
+  @keydown.space.prevent="handleClick"
   type="button"
+  tabindex="0"
 )
   span.marker(
     v-if="isOccupied"
     :style="{ color: markerColor }"
+    aria-hidden="true"
   ) {{ markerChar }}
 </template>
 
@@ -50,11 +55,13 @@ const ariaLabel = computed(() => {
     const playerNumber = props.value === 'player1' ? '1' : '2'
     return `Cell ${cellNumber}, Player ${playerNumber}`
   }
-  return `Cell ${cellNumber}`
+  return `Cell ${cellNumber}, empty`
 })
 
 const handleClick = () => {
-  emit('cellClick', props.index)
+  if (!isOccupied.value) {
+    emit('cellClick', props.index)
+  }
 }
 </script>
 
@@ -71,6 +78,7 @@ const handleClick = () => {
   // Cell dimensions and shape
   width 100%
   aspect-ratio 1 / 1
+  min-height 44px // Minimum touch target size for mobile
 
   // Default background
   background-color $dirt-brown
@@ -86,10 +94,14 @@ const handleClick = () => {
   // Cursor states
   cursor default
 
-  // Focus indicator for keyboard navigation
+  // Enhanced focus indicator for keyboard navigation
+  &:focus
+    outline none
+
   &:focus-visible
-    outline 3px solid $white
+    outline 3px solid #FFD700 // Gold color for high contrast
     outline-offset -3px
+    z-index 1
 
   // Hover state for empty cells only
   &:not(.occupied)
@@ -98,9 +110,13 @@ const handleClick = () => {
     &:hover
       background-color $grass-green
 
+    &:focus-visible:hover
+      outline-color #FFA500 // Orange for hover + focus state
+
   // Occupied cell background
   &.occupied
     background-color $grass-green
+    cursor not-allowed
 
 .marker
   // Marker size (60% of cell)
@@ -109,8 +125,13 @@ const handleClick = () => {
   font-family system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
   line-height 1
   user-select none
+  pointer-events none
 
   // Scale relative to cell size
   @media (min-width: $desktop-min)
     font-size 60%
+
+  // Ensure minimum size for readability
+  @media (max-width: $mobile-max)
+    font-size max(1.5rem, 60%)
 </style>

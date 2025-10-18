@@ -1,9 +1,16 @@
 <template lang="pug">
 .game-board-container
-  .turn-indicator(aria-live="polite")
+  .turn-indicator(
+    aria-live="polite"
+    aria-atomic="true"
+    role="status"
+  )
     | {{ currentPlayerDisplay }}
 
-  .game-board(role="grid")
+  .game-board(
+    role="grid"
+    aria-label="Tic-tac-toe game board"
+  )
     GameCell(
       v-for="(cell, index) in board"
       :key="index"
@@ -57,6 +64,7 @@ const isCellOccupied = (index) => {
 
   @media (max-width: $mobile-max)
     max-width 100%
+    padding 0 3%
 
 .turn-indicator
   text-align center
@@ -64,10 +72,12 @@ const isCellOccupied = (index) => {
   margin-bottom 30px
   color $white
   font-weight bold
+  min-height 2rem // Prevent layout shift
 
   @media (max-width: $mobile-max)
-    font-size 1.125rem
+    font-size 1.25rem
     margin-bottom 20px
+    min-height 1.75rem
 
 .game-board
   display grid
@@ -78,4 +88,20 @@ const isCellOccupied = (index) => {
   padding 5%
   aspect-ratio 1 / 1
   width 100%
+  max-width 600px
+  margin 0 auto
+
+  // Ensure minimum touch target sizes on mobile
+  @media (max-width: $mobile-max)
+    min-height 300px
+    gap 4%
+    padding 4%
+
+  // Optimize for tablet
+  @media (min-width: 769px) and (max-width: 1024px)
+    max-width 500px
+
+  // Optimize for large desktop
+  @media (min-width: 1920px)
+    max-width 600px
 </style>

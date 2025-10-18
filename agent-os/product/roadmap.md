@@ -1,10 +1,10 @@
 # Product Roadmap
 
-1. [ ] Game Board & Turn Management — Build the core 3x3 tic-tac-toe board with Vue 3 components, implement turn-switching logic between two players, and display current player state. Include basic cell selection and board state management. `S`
+1. [x] Game Board & Turn Management — Build the core 3x3 tic-tac-toe board with Vue 3 components, implement turn-switching logic between two players, and display current player state. Include basic cell selection and board state management. `S`
 
 2. [ ] Win Detection & Game Flow — Implement complete win condition checking (rows, columns, diagonals), draw detection when board is full, game-over states, and reset/new game functionality. Ensure proper game state lifecycle from start to finish. `S`
 
-3. [ ] Basic UI Structure & Layout — Create the foundational page layout using Pug templates, establish responsive grid system with Stylus, and implement clean, accessible interface structure. Set up Vite dev environment and hot module replacement. `XS`
+3. [x] Basic UI Structure & Layout — Create the foundational page layout using Pug templates, establish responsive grid system with Stylus, and implement clean, accessible interface structure. Set up Vite dev environment and hot module replacement. `XS`
 
 4. [ ] Horse Theme Design System — Design and implement complete horse-themed visual identity including color palette, typography, custom horse-themed game pieces (replacing X and O), background imagery, and cohesive equestrian aesthetic across all UI elements. `M`
 

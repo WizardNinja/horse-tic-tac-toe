@@ -177,8 +177,8 @@ Timeline: 2-3 days
 **Dependencies:** Task Group 2
 **Estimated time:** 3-4 hours
 
-- [ ] 3.0 Complete accessibility and UX polish
-  - [ ] 3.1 Write 2-8 focused tests for accessibility features
+- [x] 3.0 Complete accessibility and UX polish
+  - [x] 3.1 Write 2-8 focused tests for accessibility features
     - Limit to 2-8 highly focused tests maximum
     - Test only critical accessibility behaviors:
       - Cells have proper aria-labels
@@ -186,39 +186,39 @@ Timeline: 2-3 days
       - Focus indicators visible
       - Turn indicator accessible to screen readers
     - Skip exhaustive testing of all ARIA attributes
-  - [ ] 3.2 Implement keyboard navigation
+  - [x] 3.2 Implement keyboard navigation
     - Ensure all cells focusable with Tab key
     - Enable Enter and Space keys to activate cells
     - Add :focus-visible styles for keyboard focus (not mouse)
     - Test tab order is logical (row by row, left to right)
-  - [ ] 3.3 Enhance ARIA labels and semantics
+  - [x] 3.3 Enhance ARIA labels and semantics
     - Add aria-live region for turn announcements
     - Update cell aria-labels dynamically when occupied
     - Add role="grid" and role="gridcell" if appropriate
     - Ensure screen readers announce state changes
-  - [ ] 3.4 Verify color contrast accessibility
+  - [x] 3.4 Verify color contrast accessibility
     - Test white "H" on grass green: verify 4.5:1 ratio (WCAG AA)
     - Test black "H" on grass green: verify 4.5:1 ratio (WCAG AA)
     - Adjust marker colors if needed to meet standards
     - Test turn indicator text contrast
-  - [ ] 3.5 Add visual focus indicators
+  - [x] 3.5 Add visual focus indicators
     - Create visible outline for focused cells (3px solid, high contrast color)
     - Ensure focus outline visible on both dirt brown and grass green backgrounds
     - Do not remove default focus styles without replacement
     - Test focus visibility on various screen sizes
-  - [ ] 3.6 Optimize responsive behavior
+  - [x] 3.6 Optimize responsive behavior
     - Test on mobile viewport (375px width)
     - Test on tablet viewport (768px width)
     - Test on desktop viewport (1920px width)
     - Verify touch targets minimum 44x44px on mobile
     - Ensure marker scales proportionally at all sizes
     - Check wood dividers maintain 5% width ratio
-  - [ ] 3.7 Performance optimization
+  - [x] 3.7 Performance optimization
     - Verify no console errors or warnings
     - Test for instant response to clicks (no lag)
     - Ensure HMR works during development
     - Check initial page load time is acceptable
-  - [ ] 3.8 Ensure accessibility tests pass
+  - [x] 3.8 Ensure accessibility tests pass
     - Run ONLY the 2-8 tests written in 3.1
     - Verify critical accessibility behaviors work
     - Do NOT run the entire test suite at this stage
@@ -242,14 +242,14 @@ Timeline: 2-3 days
 **Dependencies:** Task Groups 1-3
 **Estimated time:** 3-4 hours
 
-- [ ] 4.0 Review existing tests and fill critical gaps only
-  - [ ] 4.1 Review tests from Task Groups 1-3
+- [x] 4.0 Review existing tests and fill critical gaps only
+  - [x] 4.1 Review tests from Task Groups 1-3
     - Review the 2-8 tests written by ui-designer (Task 2.1 - GameCell)
     - Review the 2-8 tests written by ui-designer (Task 2.4 - GameBoard)
     - Review the 2-8 tests written by ui-designer (Task 3.1 - Accessibility)
     - Total existing tests: approximately 6-24 tests
     - Document what is already covered
-  - [ ] 4.2 Analyze test coverage gaps for THIS feature only
+  - [x] 4.2 Analyze test coverage gaps for THIS feature only
     - Identify critical user workflows that lack test coverage:
       - Complete 9-move game flow (full game scenario)
       - Turn switching consistency throughout game
@@ -258,7 +258,7 @@ Timeline: 2-3 days
     - Focus ONLY on gaps related to this spec's feature requirements
     - Do NOT assess entire application test coverage
     - Prioritize end-to-end workflows over unit test gaps
-  - [ ] 4.3 Write up to 10 additional strategic tests maximum
+  - [x] 4.3 Write up to 10 additional strategic tests maximum
     - Add maximum of 10 new tests to fill identified critical gaps
     - Focus on integration points and end-to-end workflows:
       - E2E test: Complete game from start to finish (9 moves)
@@ -268,17 +268,17 @@ Timeline: 2-3 days
     - Do NOT write comprehensive coverage for all scenarios
     - Skip edge cases, performance tests, and accessibility tests unless business-critical
     - Use appropriate testing tools (Vitest for unit, Playwright for E2E)
-  - [ ] 4.4 Set up E2E testing framework if needed
+  - [x] 4.4 Set up E2E testing framework if needed
     - Install Playwright or Cypress if not already configured
     - Create E2E test configuration
     - Set up test fixtures and helpers
     - Document how to run E2E tests
-  - [ ] 4.5 Run feature-specific tests only
+  - [x] 4.5 Run feature-specific tests only
     - Run ONLY tests related to this spec's feature (tests from 2.1, 2.4, 3.1, and 4.3)
     - Expected total: approximately 16-34 tests maximum
     - Do NOT run the entire application test suite
     - Verify critical workflows pass
-  - [ ] 4.6 Document testing approach
+  - [x] 4.6 Document testing approach
     - Create README section or docs for running tests
     - Document test structure and organization
     - Note any test dependencies or setup requirements

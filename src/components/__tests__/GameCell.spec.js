@@ -63,7 +63,7 @@ describe('GameCell', () => {
     })
 
     const button = wrapper.find('button')
-    expect(button.attributes('aria-label')).toBe('Cell 6')
+    expect(button.attributes('aria-label')).toBe('Cell 6, empty')
   })
 
   it('has appropriate aria-label for occupied cell', () => {
