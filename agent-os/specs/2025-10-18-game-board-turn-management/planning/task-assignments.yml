@@ -1,0 +1,12 @@
+task_assignments:
+  - task_group: "Task Group 1: Project Initialization"
+    assigned_subagent: "ui-designer"
+
+  - task_group: "Task Group 2: Game Components Implementation"
+    assigned_subagent: "ui-designer"
+
+  - task_group: "Task Group 3: Accessibility and UX Enhancements"
+    assigned_subagent: "ui-designer"
+
+  - task_group: "Task Group 4: Test Review & Gap Analysis"
+    assigned_subagent: "testing-engineer"
