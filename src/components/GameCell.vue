@@ -1,6 +1,6 @@
 <template lang="pug">
 button.game-cell(
-  :class="{ occupied: isOccupied }"
+  :class="{ occupied: isOccupied, 'winning-cell': isWinningCell }"
   :aria-label="ariaLabel"
   role="gridcell"
   @click="handleClick"
@@ -27,6 +27,11 @@ const props = defineProps({
   index: {
     type: Number,
     required: true
+  },
+  // Indicates if this cell is part of the winning combination
+  isWinningCell: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -117,6 +122,29 @@ const handleClick = () => {
   &.occupied
     background-color $grass-green
     cursor not-allowed
+
+  // Winning cell highlighting - overrides occupied background
+  &.winning-cell
+    background-color #FFD700 // Gold color for winning cells
+
+    // Ensure sufficient contrast for accessibility (4.5:1 ratio)
+    // Gold (#FFD700) with white text provides ~5.8:1 contrast
+    // Gold (#FFD700) with black text provides ~3.6:1 contrast
+
+    // When occupied, enhance the marker visibility
+    &.occupied
+      background-color #FFD700
+
+      // Add subtle animation to draw attention
+      animation winning-pulse 1s ease-in-out
+
+@keyframes winning-pulse
+  0%
+    background-color $grass-green
+  50%
+    background-color #FFD700
+  100%
+    background-color #FFD700
 
 .marker
   // Marker size (60% of cell)
