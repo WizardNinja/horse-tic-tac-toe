@@ -51,13 +51,13 @@ const winningCombination = ref(null) // Array of winning indices or null
 // Computed property for turn/game outcome display
 const currentPlayerDisplay = computed(() => {
   if (gameState.value === 'player1_wins') {
-    return 'Player 1 Wins!'
+    return 'Rider 1 Wins!'
   } else if (gameState.value === 'player2_wins') {
-    return 'Player 2 Wins!'
+    return 'Rider 2 Wins!'
   } else if (gameState.value === 'draw') {
     return "It's a Draw!"
   }
-  return currentPlayer.value === 'player1' ? "Player 1's Turn" : "Player 2's Turn"
+  return currentPlayer.value === 'player1' ? "Rider 1's Turn" : "Rider 2's Turn"
 })
 
 // Check if there is a winner
@@ -149,6 +149,7 @@ defineExpose({
   color $white
   font-weight bold
   min-height 2rem // Prevent layout shift
+  text-shadow 1px 1px 3px rgba(0, 0, 0, 0.5) // Add text shadow for readability
 
   @media (max-width: $mobile-max)
     font-size 1.25rem
@@ -160,12 +161,20 @@ defineExpose({
   grid-template-columns repeat(3, 1fr)
   grid-template-rows repeat(3, 1fr)
   gap 5%
-  background-color $wood-brown
   padding 5%
   aspect-ratio 1 / 1
   width 100%
   max-width 600px
   margin 0 auto
+
+  // Wood fence styling with gradient effect
+  background linear-gradient(135deg, $fence-wood-light 0%, $fence-wood-dark 50%, $fence-wood-light 100%)
+
+  // Add wood texture depth with box-shadow
+  box-shadow inset 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 -2px 4px rgba(255, 255, 255, 0.1), 0 4px 8px rgba(0, 0, 0, 0.4)
+
+  // Subtle border for fence board appearance
+  border 3px solid $fence-wood-dark
 
   // Ensure minimum touch target sizes on mobile
   @media (max-width: $mobile-max)
@@ -196,14 +205,19 @@ defineExpose({
   min-height 44px // Minimum touch target for mobile accessibility
   padding 12px 24px
 
-  // Colors using existing variables
+  // Western-style button with wood fence border
   background-color $grass-green
   color $white
+  border 3px solid $fence-wood-dark
+
+  // Add subtle wood texture to button
+  box-shadow 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.1)
 
   // Typography
   font-size 1.125rem
   font-weight bold
   text-align center
+  text-shadow 1px 1px 2px rgba(0, 0, 0, 0.4) // Text shadow for depth
 
   // Shape
   border-radius 0 // Sharp corners to match cell style
@@ -212,11 +226,12 @@ defineExpose({
   cursor pointer
 
   // Smooth transitions
-  transition background-color 0.2s ease, outline 0.2s ease
+  transition background-color 0.2s ease, outline 0.2s ease, box-shadow 0.2s ease
 
   // Hover state
   &:hover
     background-color darken($grass-green, 10%)
+    box-shadow 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.15)
 
   // Focus state for keyboard navigation
   &:focus
@@ -229,6 +244,7 @@ defineExpose({
   // Active state (when clicked)
   &:active
     background-color darken($grass-green, 15%)
+    box-shadow 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.2)
 
   // Responsive sizing
   @media (max-width: $mobile-max)

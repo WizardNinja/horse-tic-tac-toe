@@ -1,0 +1,12 @@
+task_assignments:
+  - task_group: "Task Group 1: Design System Variables and Color Palette"
+    assigned_subagent: "ui-designer"
+
+  - task_group: "Task Group 2: SVG Horse Icons Integration"
+    assigned_subagent: "ui-designer"
+
+  - task_group: "Task Group 3: Component Styling and Theme Application"
+    assigned_subagent: "ui-designer"
+
+  - task_group: "Task Group 4: Strategic Testing and Gap Analysis"
+    assigned_subagent: "testing-engineer"
